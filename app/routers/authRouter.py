@@ -12,8 +12,8 @@ router = APIRouter(prefix="/auth", tags=["OAuth"])
 google_sso = GoogleSSO(
     client_id=getenv("CLIENT_ID"),
     client_secret=getenv("CLIENT_SECRET"),
-    redirect_uri="http://localhost:8001/auth/callback/google",
-    allow_insecure_http=True,
+    redirect_uri=getenv("BACKEND_URL") + "/auth/callback/google",
+    allow_insecure_http=True if getenv("ENVI") == "DEV" else False,
 )
 
 
